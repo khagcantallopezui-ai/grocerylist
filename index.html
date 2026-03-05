@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>GroceryList Smart</title>
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#4CAF50">
+
+<link rel="apple-touch-icon" href="icons/icon-192x192.png">
+<meta name="apple-mobile-web-app-status-bar-style" content="#ffc0cb">
+<meta name="theme-color" content="#ffc0cb">
+
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+    
+
+
+<style>
+
+body{
+font-family: Arial;
+margin:0;
+background:#dfeee6;
+text-align:center;
+}
+
+.container{
+max-width:400px;
+margin:auto;
+padding:20px;
+}
+
+h1{
+color:#3c6e5e;
+}
+
+input{
+width:90%;
+padding:12px;
+margin:10px;
+border-radius:20px;
+border:none;
+background:#c9d3ff;
+}
+
+button{
+width:90%;
+padding:12px;
+margin:10px;
+border-radius:20px;
+border:none;
+background:#5cae91;
+color:white;
+font-size:16px;
+}
+
+.list{
+background:white;
+padding:15px;
+border-radius:10px;
+margin-top:20px;
+text-align:left;
+}
+
+.item{
+display:flex;
+justify-content:space-between;
+padding:5px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>GroceryList Smart</h1>
+
+<div id="login">
+
+<input type="text" placeholder="Name">
+<input type="password" placeholder="Password">
+
+<button onclick="showList()">Log In</button>
+
+<p onclick="showSignup()" style="color:blue;cursor:pointer;">Create Account</p>
+
+</div>
+
+
+<div id="signup" style="display:none;">
+
+<h2>Create Account</h2>
+
+<input type="text" placeholder="Name">
+<input type="email" placeholder="Email">
+<input type="password" placeholder="Password">
+
+<button onclick="showLogin()">Sign Up</button>
+
+</div>
+
+
+<div id="grocery" style="display:none;">
+
+<h2>Your Grocery List</h2>
+
+<input id="itemInput" placeholder="Add Item">
+
+<button onclick="addItem()">Add Item</button>
+
+<div class="list" id="list"></div>
+
+</div>
+
+</div>
+
+<script>
+
+function showSignup(){
+document.getElementById("login").style.display="none";
+document.getElementById("signup").style.display="block";
+}
+
+function showLogin(){
+document.getElementById("signup").style.display="none";
+document.getElementById("login").style.display="block";
+}
+
+function showList(){
+document.getElementById("login").style.display="none";
+document.getElementById("grocery").style.display="block";
+}
+
+function addItem(){
+
+let input=document.getElementById("itemInput");
+let list=document.getElementById("list");
+
+let div=document.createElement("div");
+div.className="item";
+
+div.innerHTML=
+`<span>${input.value}</span>
+<input type="checkbox">`;
+
+list.appendChild(div);
+
+input.value="";
+}
+
+if("serviceWorker" in navigator){
+navigator.serviceWorker.register("service-worker.js");
+}
+
+</script>
+
+</body>
+</html>
